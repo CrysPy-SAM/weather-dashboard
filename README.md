@@ -1,5 +1,18 @@
-# Vue 3 + Vite
+# Weather Dashboard
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A simple Vue.js application to display current weather and 5-day forecast.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Features
+- City search
+- Current weather
+- 5-day forecast
+- Refresh without page reload
+- Error & loading states
+- Unit & component tests
+
+## Run Project
+npm install
+npm run dev
+
+## Run Tests
+npm run test
