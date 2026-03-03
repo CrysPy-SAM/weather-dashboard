@@ -31,18 +31,36 @@ const error = ref(false);
 const currentWeather = ref(null);
 const forecast = ref([]);
 
-// Load weather data
 const loadWeather = async () => {
   try {
     loading.value = true;
     error.value = false;
 
-    currentWeather.value = await getCurrentWeather();
-    forecast.value = await getForecast();
+    const current = await getCurrentWeather();
+    const forecastData = await getForecast();
+
+    // ✅ Proper mapping
+    currentWeather.value = {
+      city: current.location.name,
+      country: current.location.country,
+      temperature: current.current.temp_c,
+      condition: current.current.condition.text,
+      humidity: current.current.humidity,
+      windSpeed: current.current.wind_kph,
+      lastUpdated: current.current.last_updated,
+    };
+
+    forecast.value = forecastData.forecast.forecastday.map((day) => ({
+      date: day.date,
+      minTemp: day.day.mintemp_c,
+      maxTemp: day.day.maxtemp_c,
+      condition: day.day.condition.text,
+    }));
   } catch (err) {
     error.value = true;
   } finally {
     loading.value = false;
   }
 };
+
 </script>
